@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julio Hidalgo Resume</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="resume-wrapper">
+
+  <!-- LEFT -->
+
+  <section class="profile section-padding">
+    <div class="container">
+
+  <div class="picture-resume-wrapper">
+    <div class="picture-resume">
+      <span><img src="9578-thumbs-up-cat.png" /></span>
+
+      <svg viewBox="0 0 350 350">
+        <g>
+          <circle cx="171.5" cy="175.6" r="130" class="st0"/>
+          <circle cx="171.5" cy="175.6" r="122.7" class="st1"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="name-wrapper">
+    <h1 class="glitch">Julio <br>Hidalgo</h1>
+  </div>
+
+  <div class="clearfix"></div>
+
+  <div class="contact-info clearfix">
+    <ul class="list-titles">
+      <li>Call</li>
+      <li>Mail</li>
+      <li>Web</li>
+      <li>Home</li>
+    </ul>
+
+    <ul class="list-content">
+      <li>+1 (305) 545-8974</li>
+      <li>jhworkaccn@gmail.com</li>
+      <li>https://github.com/JHQA2026</li>
+      <li>Miami, FL</li>
+    </ul>
+  </div>
+
+  <div class="contact-presentation">
+    <p>
+      Manual QA Engineer with hands-on experience from practice-based projects.
+      Skilled in test design, functional testing, regression, and API testing using Postman.
+    </p>
+  </div>
+
+  <div class="contact-social clearfix">
+    <ul class="list-titles">
+      <li>LinkedIn</li>
+    </ul>
+
+    <ul class="list-content">
+      <li>
+        <a href="https://linkedin.com/in/julio-hidalgo-20670b290" target="_blank" class="btn-link">
+          View Profile
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+  </section>
+
+  <!-- RIGHT -->
+
+  <section class="experience section-padding">
+    <div class="container">
+      <h3 class="experience-title">Experience</h3>
+
+  <div class="company-wrapper clearfix">
+    <div class="experience-title">Delek Homes</div>
+    <div class="time">Nov 2025 - Present</div>
+  </div>
+
+  <div class="job-wrapper clearfix">
+    <div class="experience-title">Quality Assurance Engineer</div>
+    <p>
+      Manual testing on internal platforms and web applications, with responsibilities including writing test cases, executing test scenarios,
+      identifying bugs, and collaborating with developers for high-quality releases.</p>
+  </div>
+
+  <div class="company-wrapper clearfix">
+    <div class="experience-title">Foxebit Language Exchange</div>
+    <div class="time">Feb 2026 - Mar 2026</div>
+  </div>
+
+  <div class="job-wrapper clearfix">
+    <div class="experience-title">Quality Assurance Engineer</div>
+    <p>Responsible for Manual testing of user-facing festures such as messaging, profile management, and language matching systems.
+      Also reported bugs and improved usability as well as verified functionality across different user flows for platform stabality.</p>
+  </div>
+
+  <div class="section-wrapper clearfix">
+    <h3 class="section-title">Skills</h3>
+    <ul>
+      <li class="skill-percentage">HTML</li>
+      <li class="skill-percentage">CSS</li>
+      <li class="skill-percentage">JavaScript</li>
+      <li class="skill-percentage">SQL</li>
+      <li class="skill-percentage">API Testing</li>
+      <li class="skill-percentage">Automation</li>
+    </ul>
+  </div>
+
+</div>
+
+  </section>
+
+</div>
+
+<script>
+/* MATRIX */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#00ff9c";
+  ctx.font = fontSize + "px monospace";
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+
+    drops[i]++;
+  }
+}
+setInterval(draw, 33);
+
+/* CURSOR */
+document.addEventListener("mousemove", (e) => {
+  const dot = document.createElement("div");
+  dot.className = "cursor-dot";
+  dot.style.left = e.pageX + "px";
+  dot.style.top = e.pageY + "px";
+  document.body.appendChild(dot);
+  setTimeout(() => dot.remove(), 400);
+});
+</script>
+
+</body>
+</html>
